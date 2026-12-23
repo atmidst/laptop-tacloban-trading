@@ -400,7 +400,7 @@ paint();
       <p class="s-title" id="s-preview-title">Your message</p>
       <div id="s-preview" class="s-bubble" role="region" tabindex="0" aria-labelledby="s-preview-title">Hi! Gusto ko po ibenta ang laptop ko.</div>
       <button class="btn" id="s-send" type="submit" form="s-form">Send on Messenger</button>
-      <p class="s-small">Attach your photos in Messenger after it opens. Your message is copied too, so if the chat opens blank, just paste it.</p>
+      <p class="s-small">This copies your message and opens our Facebook page. Tap Message there, paste it, and add photos of your laptop.</p>
     </div>
   </div>
 </section>
@@ -451,7 +451,7 @@ paint();
       model.focus();
       return;
     }
-    if (typeof window.openChat === 'function') window.openChat(compose());
+    if (typeof window.openChat === 'function') window.openChat(compose(), true);
   });
   update();
 }
@@ -493,16 +493,17 @@ const SOLD=['Acer Aspire AL15-41P','Acer Nitro V 15'];
 {
 const $=id=>document.getElementById(id),peso=n=>'₱'+n.toLocaleString('en-PH');
 const toast=$('toast');let tm;
-window.openChat=text=>{
+window.openChat=(text,viaPage)=>{
   // messenger.com closed in April 2026: phones open the Messenger app, computers open the chat on facebook.com
   const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
   const link=(href,label)=>Object.assign(document.createElement('a'),{href,target:'_blank',rel:'noopener',textContent:label});
   const chat=link(phone?'https://m.me/'+PAGE_ID+'?text='+encodeURIComponent(text):'https://www.facebook.com/messages/t/'+CHAT_ID,'Open chat');
-  const say=t=>{toast.replaceChildren(t+' ',chat.cloneNode(true),' or ',link('https://www.facebook.com/profile.php?id='+PAGE_ID,'message us from our page'),'. ',Object.assign(document.createElement('button'),{type:'button',textContent:'Close',onclick:e=>{e.stopPropagation();toast.hidePopover()}}));
+  const page=link('https://www.facebook.com/profile.php?id='+PAGE_ID,viaPage?'Open our page':'message us from our page');
+  const say=t=>{toast.replaceChildren(t+' ',...(viaPage?[page.cloneNode(true)]:[chat.cloneNode(true),' or ',page.cloneNode(true)]),' ',Object.assign(document.createElement('button'),{type:'button',textContent:'Close',onclick:e=>{e.stopPropagation();toast.hidePopover()}}));
     try{toast.hidePopover()}catch{}(dlg.open?dlg:document.body).append(toast);try{toast.showPopover()}catch{}clearTimeout(tm);tm=setTimeout(()=>{try{toast.hidePopover()}catch{}},10000)};
   let p;try{p=navigator.clipboard.writeText(text)}catch{}
-  (p||Promise.reject()).then(()=>say(phone?'Message copied. If the chat is blank, paste it.':'Message copied. Paste it in the chat, then send.'),()=>say(phone?'Opening the chat.':'Send us this: “'+text+'”'));
-  const a=chat.cloneNode(true);a.hidden=true;document.body.append(a);a.click();a.remove();
+  (p||Promise.reject()).then(()=>say(viaPage?'Message copied. On our page, tap Message and paste it.':phone?'Message copied. If the chat is blank, paste it.':'Message copied. Paste it in the chat, then send.'),()=>say(phone&&!viaPage?'Opening the chat.':'Send us this: “'+text+'”'));
+  const a=(viaPage?page:chat).cloneNode(true);a.hidden=true;document.body.append(a);a.click();a.remove();
 };
 let use='All';
 const uses=['All',...new Set(LAPTOPS.flatMap(l=>l.uses))];
