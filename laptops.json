@@ -1,0 +1,89 @@
+[
+  {
+    "id": "dell-inspiron",
+    "name": "Dell Inspiron",
+    "sold": false,
+    "price": 23500,
+    "uses": ["School and work"],
+    "specs": {"Processor": "AMD Ryzen 5 7000 series", "Graphics": "AMD Radeon (built in)", "Memory": "16GB", "Storage": "512GB SSD", "Keyboard": "Backlit", "Condition": "No issues"},
+    "note": "Best for multitasking. Good for work and school, and can run some games.",
+    "photos": ["photo-ryzen1.webp", "photo-ryzen3.webp", "photo-ryzen2.webp"]
+  },
+  {
+    "id": "acer-aspire-7",
+    "name": "Acer Aspire 7",
+    "sold": false,
+    "price": 35500,
+    "uses": ["Gaming", "School and work"],
+    "specs": {"Processor": "AMD Ryzen 5 5000 series", "Graphics": "GeForce RTX 3050, 4GB", "Memory": "16GB DDR4, 1 slot free", "Storage": "512GB NVMe SSD"},
+    "note": "Solid for engineering students, work from home, editors and gamers.",
+    "photos": ["photo-aspire1.webp", "photo-aspire2.webp"]
+  },
+  {
+    "id": "lenovo-ideapad-slim",
+    "name": "Lenovo IdeaPad Slim",
+    "sold": true,
+    "price": 27500,
+    "nego": true,
+    "uses": ["School and work"],
+    "specs": {"Processor": "Intel Core i5-13420H (13th gen)", "Graphics": "Intel UHD (built in)", "Memory": "16GB DDR5 4800MHz", "Storage": "512GB Gen 4 SSD", "Battery": "58Wh", "Keyboard": "Backlit", "Condition": "No issues, maintained"},
+    "note": "Lightweight. Good for office, school and light games.",
+    "photos": ["photo-idea1.webp", "photo-idea2.webp", "photo-idea3.webp"]
+  },
+  {
+    "id": "acer-aspire-al15",
+    "name": "Acer Aspire AL15-41P",
+    "sold": true,
+    "uses": ["School and work"],
+    "specs": {"Processor": "AMD Ryzen 7 5700U", "Graphics": "AMD Radeon (built in)", "Memory": "16GB DDR4 3200MHz", "Storage": "512GB SSD", "Display": "15.6 inches", "System": "Windows 11"},
+    "photos": ["photo-al15.webp"]
+  },
+  {
+    "id": "acer-nitro-v15",
+    "name": "Acer Nitro V 15",
+    "sold": true,
+    "uses": ["Gaming"],
+    "specs": {"Processor": "AMD Ryzen 5 7535HS", "Graphics": "GeForce RTX 2050, 4GB", "Memory": "16GB DDR5, upgradeable", "Storage": "512GB NVMe SSD, 1 slot free", "Display": "144Hz", "Battery": "94% health"},
+    "photos": ["photo-nitro1.webp", "photo-nitro2.webp"]
+  },
+  {
+    "id": "lenovo-v15-g4",
+    "name": "Lenovo V15 G4",
+    "sold": true,
+    "uses": ["School and work"],
+    "specs": {"Processor": "Intel Core i5 H series (13th gen)", "Memory": "16GB DDR4 3200MHz", "Storage": "512GB M.2 SSD", "Display": "15.6 inches, anti-glare", "Battery": "20 charge cycles", "Included": "Laptop backpack and freebies"},
+    "photos": ["photo-v151.webp", "photo-v152.webp"]
+  },
+  {
+    "id": "asus-vivobook-15",
+    "name": "ASUS Vivobook 15",
+    "sold": true,
+    "uses": ["School and work"],
+    "specs": {"Processor": "AMD Ryzen 3 7320U", "Graphics": "AMD Radeon (built in)", "Memory": "8GB DDR5 5500MHz", "Storage": "256GB NVMe SSD", "System": "Windows 11 Home", "Keyboard": "Backlit", "Security": "Fingerprint unlock", "Included": "Laptop bag, original charger"},
+    "photos": ["photo-vivo15.webp"]
+  },
+  {
+    "id": "acer-aspire-7-ryzen-7",
+    "name": "Acer Aspire 7 (Ryzen 7)",
+    "sold": true,
+    "uses": ["Gaming"],
+    "specs": {"Processor": "AMD Ryzen 7 5000 series", "Graphics": "GeForce RTX 3050", "Memory": "16GB DDR4 3200MHz", "Storage": "512GB NVMe SSD", "Display": "15.6 inches"},
+    "photos": ["photo-a7old.webp"]
+  },
+  {
+    "id": "asus-vivobook-i5",
+    "name": "ASUS Vivobook (Core i5)",
+    "sold": true,
+    "uses": ["School and work"],
+    "specs": {"Processor": "Intel Core i5 (13th gen)", "Graphics": "Intel Iris Xe (built in)", "Memory": "16GB DDR4 3200MHz", "Storage": "512GB NVMe SSD", "Keyboard": "White backlight", "Included": "Box, laptop bag, charger"},
+    "photos": ["photo-vivoi5.webp"]
+  },
+  {
+    "id": "acer-aspire-3",
+    "name": "Acer Aspire 3",
+    "sold": true,
+    "uses": ["School and work"],
+    "specs": {"Processor": "Intel Core i5 (12th gen)", "Memory": "16GB DDR4 3200MHz", "Storage": "512GB NVMe SSD", "Condition": "No issues"},
+    "photos": ["photo-a3.webp"]
+  }
+]
